@@ -1,0 +1,26 @@
+-- Speed Boost
+local player = game.Players.LocalPlayer
+
+local function getChar()
+    return player.Character or player.CharacterAdded:Wait()
+end
+
+local speed = 50 -- muda aqui a velocidade (padrão é 16)
+
+local function applySpeed()
+    local char = getChar()
+    local humanoid = char:FindFirstChildOfClass("Humanoid")
+    
+    if humanoid then
+        humanoid.WalkSpeed = speed
+    end
+end
+
+-- aplica quando spawnar
+player.CharacterAdded:Connect(function()
+    task.wait(1)
+    applySpeed()
+end)
+
+-- aplica agora
+applySpeed()
